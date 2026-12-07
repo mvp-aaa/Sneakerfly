@@ -1,0 +1,11 @@
+{
+  "title": "Sneakerfy",
+  "description": "Shop premium sneakers through an editorial storefront featuring curated collections, category discovery, and product details to help style-conscious shoppers find their next pair.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

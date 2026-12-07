@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&family=Kalam:wght@400&display=swap');
+@import 'tailwindcss';
+
+:root {
+  /* Brand & Accent */
+  --color-canvas: #13396a;
+  --color-link: #2b7fff;
+
+  /* Neutral & Atmospheric Layers */
+  --color-white: #ffffff;
+  --color-glass: rgba(255, 255, 255, 0.1);
+  --color-ghost-light: rgba(255, 255, 255, 0.2);
+  --color-glass-edge: rgba(255, 255, 255, 0.3);
+  --color-glass-edge-subtle: rgba(255, 255, 255, 0.12);
+  --color-muted-light: rgba(255, 255, 255, 0.6);
+  --color-ink: #1b1b1b;
+  --color-muted-ink: #808080;
+  --color-field-edge: rgba(0, 0, 0, 0.1);
+  --color-field: #f5f5f5;
+
+  /* Page-type Variants */
+  --color-orange: #f25502;
+  --color-green: #257d64;
+  --color-lime: #b2d08d;
+  --color-pink: #e5aad8;
+  --color-black: #000000;
+  --color-rule: #d9d9d9;
+
+  /* Typography Font Stacks */
+  --font-control: 'Control', 'Inter', Arial, Helvetica, sans-serif;
+  --font-tnt: 'Control TNT', 'Inter Tight', Arial, Helvetica, sans-serif;
+  --font-compressed: 'Control Compressed', 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-cursive: 'Control Cursive', 'Kalam', Arial, Helvetica, sans-serif;
+
+  /* Corner Radii */
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-field: 4px;
+  --radius-rail: 10px;
+
+  /* Layout & Containers */
+  --container-content: 1150px;
+  --container-utility: 1600px;
+  --gutter: 24px;
+  --nav-height: 72px;
+
+  /* Motion Curves */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-card: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@theme {
+  --color-canvas: #13396a;
+  --color-link: #2b7fff;
+  --color-ink: #1b1b1b;
+  --color-muted-ink: #808080;
+  --color-field: #f5f5f5;
+  --color-orange: #f25502;
+  --color-green: #257d64;
+  --color-lime: #b2d08d;
+  --color-pink: #e5aad8;
+  --color-rule: #d9d9d9;
+  --font-sans: 'Control', 'Inter', Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-control);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-control);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    overflow-x: hidden;
+  }
+}
+
+/* Air Design System Typography Recipes (normal tracking preserved throughout) */
+.type-display {
+  font-family: var(--font-compressed);
+  font-weight: 900;
+  font-size: clamp(64px, 18vw, 300px);
+  line-height: 0.85;
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.type-headline {
+  font-family: var(--font-tnt);
+  font-weight: 400;
+  font-size: clamp(40px, 4.2vw, 56px);
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+.type-headline-emphasis {
+  font-family: var(--font-cursive);
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(42px, 4.4vw, 58px);
+  line-height: 1;
+  letter-spacing: normal;
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+
+.type-card-heading {
+  font-family: var(--font-tnt);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: normal;
+}
+
+.type-heading {
+  font-family: var(--font-tnt);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+.type-statement {
+  font-family: var(--font-tnt);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+
+.type-body {
+  font-family: var(--font-control);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.type-control {
+  font-family: var(--font-control);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.type-caption {
+  font-family: var(--font-control);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.type-tab {
+  font-family: var(--font-control);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1.1;
+  letter-spacing: normal;
+}
+
+/* Atmospheric animations */
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-1.2%, -0.6%, 0) scale(1.06);
+  }
+}
+
+@keyframes glassFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes motePulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes detailFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-detail-fade {
+  animation: detailFadeUp 460ms var(--ease-editorial) both;
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 28s ease-in-out infinite;
+}
+
+.animate-glass-float {
+  animation: glassFloat 12s ease-in-out infinite;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 1s var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-drift,
+  .animate-glass-float,
+  .animate-hero-reveal,
+  .animate-detail-fade {
+    animation: none;
+  }
+}
